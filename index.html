@@ -362,6 +362,8 @@ details,details *,summary,.row,.row>*{box-sizing:border-box}
 .sum small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 #dzAll{background:var(--accent);color:var(--on);border:0}
 #dzAll.dzdone{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+#dzLegend{margin:6px 2px 4px}
+.dot.on.q{background:var(--p2);border-color:var(--p2)}
 /* Navigasi */
 .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:9}
 .tabs div{display:grid;grid-template-columns:repeat(5,1fr);max-width:640px;margin:0 auto}
@@ -560,7 +562,7 @@ details,details *,summary,.row,.row>*{box-sizing:border-box}
     </div>
     <p class="dznote">Teks Arab dan Inggris dari dataset Hisnul Muslim (lisensi MIT), bab Dzikir Pagi dan Petang. Terjemah Indonesia adalah terjemah makna yang disusun asisten AI. Mohon diperiksa dengan rujukan terpercaya atau ustadz sebelum diandalkan. Waktu otomatis mengikuti jam (sebelum pukul 12 pagi, setelah itu petang) dan bisa diubah manual.</p>
     <div class="dzbar"><span id="dzProg"></span><div class="seg" role="group" aria-label="Ketukan maks."><button id="cap10">10</button><button id="cap20">20</button></div></div>
-    <button class="btn sec" id="dzAll" type="button" style="width:100%;margin:0 0 12px">Tandai dzikir pagi selesai</button>
+    <button class="btn sec" id="dzAll" type="button" style="width:100%;margin:0 0 12px">Tandai dzikir pagi selesai (hafalan)</button>
     <p class="dznote">Ketuk angka di kartu untuk menghitung. Bacaan di atas batas dibagi rata, misalnya 100× dengan batas 10 berarti 10 ketukan @10×.</p>
     <div id="dzList" data-ni></div>
   </section>
@@ -591,6 +593,7 @@ details,details *,summary,.row,.row>*{box-sizing:border-box}
     <div class="card" id="weekSum" data-ni></div>
     <h2>Dzikir (7 hari)</h2>
     <div id="dzHist" data-ni></div>
+    <div class="legend" id="dzLegend"><span><i style="background:var(--ok)"></i>Dihitung</span><span><i style="background:var(--p2)"></i>Hafalan</span></div>
     <h2 id="catH">Per kategori (14 hari)</h2>
     <div id="catStats"></div>
     <button class="mmore" id="catMore" type="button" hidden></button>
@@ -1497,7 +1500,7 @@ function merge(r){
       if(b&&(!a||b.ts>a.ts||(b.ts===a.ts&&b.sum>a.sum)))w=b;
       if(!w)return;
       dzm[d]=dzm[d]||{};dzm[d][p]=w.tp;
-      if(w.dn)dzm[d]['d_'+p]=1;
+      if(w.dn)dzm[d]['d_'+p]=w.dn;
       dzu[key]=w.ts;
     });
   });
@@ -1602,11 +1605,12 @@ function setArr(){
 }
 function P(n,w){return n+' '+w+(String(n)==='1'?'':'s');}
 var DICT={
-'Tandai dzikir pagi selesai':'Mark morning adhkar as done','Tandai dzikir petang selesai':'Mark evening adhkar as done',
+'Tandai dzikir pagi selesai (hafalan)':'Mark morning adhkar done (from memory)','Tandai dzikir petang selesai (hafalan)':'Mark evening adhkar done (from memory)',
+'Dzikir pagi selesai (hafalan)':'Morning adhkar complete (from memory)','Dzikir petang selesai (hafalan)':'Evening adhkar complete (from memory)','Dihitung':'Counted','Hafalan':'From memory',
 'Reset dzikir pagi':'Reset morning adhkar','Reset dzikir petang':'Reset evening adhkar',
 'Reset hitungan dzikir pagi?':'Reset morning adhkar counts?','Reset hitungan dzikir petang?':'Reset evening adhkar counts?',
 'Semua hitungan sesi ini kembali ke 0.':'All counts for this session go back to 0.','Reset':'Reset','Hitungan direset':'Counts reset',
-'Dzikir pagi ditandai selesai':'Morning adhkar marked as done','Dzikir petang ditandai selesai':'Evening adhkar marked as done',
+'Dzikir pagi ditandai selesai (hafalan)':'Morning adhkar marked as done (from memory)','Dzikir petang ditandai selesai (hafalan)':'Evening adhkar marked as done (from memory)',
 'Hari selesai semua':'All-done days',
 'Per kategori (14 hari)':'By category (14 days)',
 'Cadangkan':'Back up','Nanti':'Later',
@@ -1867,9 +1871,10 @@ function renderDz(){
       (d.note?'<p class="dzx">'+esc(d.note.id)+' / '+esc(d.note.en)+'</p>':'')+'</article>';
   });
   $('#dzList').innerHTML=h;
-  $('#dzProg').textContent=(k&&dn===k)?(dzP==='am'?'Dzikir pagi selesai':'Dzikir petang selesai'):'Selesai '+dn+'/'+k;
+  var mkv=((state.dz&&state.dz[todayStr])||{})['d_'+dzP];
+  $('#dzProg').textContent=(k&&dn===k)?(dzP==='am'?'Dzikir pagi selesai':'Dzikir petang selesai')+(mkv===2?' (hafalan)':''):'Selesai '+dn+'/'+k;
   var dzComplete=k>0&&dn===k;
-  $('#dzAll').textContent=dzComplete?(dzP==='am'?'Reset dzikir pagi':'Reset dzikir petang'):(dzP==='am'?'Tandai dzikir pagi selesai':'Tandai dzikir petang selesai');
+  $('#dzAll').textContent=dzComplete?(dzP==='am'?'Reset dzikir pagi':'Reset dzikir petang'):(dzP==='am'?'Tandai dzikir pagi selesai (hafalan)':'Tandai dzikir petang selesai (hafalan)');
   $('#dzAll').classList.toggle('dzdone',dzComplete);
 }
 $('#dzList').onclick=function(e){
@@ -1898,8 +1903,8 @@ $('#dzAll').onclick=function(){
     ]);
   }else{
     items.forEach(function(x){day[x.n]=dzNeed(x);});
-    dd['d_'+dzP]=1;commit();
-    toast(dzP==='am'?'Dzikir pagi ditandai selesai':'Dzikir petang ditandai selesai');
+    dd['d_'+dzP]=2;commit();
+    toast(dzP==='am'?'Dzikir pagi ditandai selesai (hafalan)':'Dzikir petang ditandai selesai (hafalan)');
   }
 };
 $('#cap10').onclick=function(){state.cap=10;persist();renderDz();};
@@ -2017,9 +2022,9 @@ function renderDzHist(){
   ['am','pm'].forEach(function(p){
     var n=0,dots='',i,d,ok;
     for(i=0;i<7;i++){
-      d=addDays(todayStr,-i);ok=!!(state.dz&&state.dz[d]&&state.dz[d]['d_'+p]);if(ok)n++;
+      d=addDays(todayStr,-i);var mv=(state.dz&&state.dz[d]&&state.dz[d]['d_'+p])||0;ok=!!mv;if(ok)n++;
       var dt=parse(d);
-      dots+='<span class="dc'+(i===0?' t':'')+'"><i class="dot'+(ok?' on':'')+'"></i><small>'+HARI[dt.getDay()].slice(0,3)+'</small><small>'+dt.getDate()+'</small></span>';
+      dots+='<span class="dc'+(i===0?' t':'')+'"><i class="dot'+(ok?' on'+(mv===2?' q':''):'')+'"></i><small>'+HARI[dt.getDay()].slice(0,3)+'</small><small>'+dt.getDate()+'</small></span>';
     }
     h+='<div class="hrow" style="cursor:default"><span>'+(p==='am'?L('Pagi','Morning'):L('Petang','Evening'))+'</span><small>'+n+'/7</small><span class="dots">'+dots+'</span></div>';
   });
@@ -2613,7 +2618,7 @@ function doImport(txt){
           o[pp]={};
           Object.keys(src[pp]).forEach(function(n){var c=Math.round(Number(src[pp][n]));if(isFinite(c)&&c>=0&&c<=500&&/^\d+$/.test(n))o[pp][n]=c;});
         }
-        if(src['d_'+pp]===1)o['d_'+pp]=1;
+        if(src['d_'+pp]===1||src['d_'+pp]===2)o['d_'+pp]=src['d_'+pp];
       });
       if(Object.keys(o).length)dzI[d]=o;
     });
