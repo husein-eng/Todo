@@ -68,7 +68,7 @@ The app works fully without sync. To sync, open the **Data** tab and connect a G
 | `index.html` | The whole app (HTML, CSS, JavaScript) |
 | `manifest.webmanifest` | Lets the app be installed to the home screen |
 | `sw.js` | Service worker for offline use |
-| `icon-192.png`, `icon-512.png` | App icons |
+| `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | App icons (the maskable one has extra margin so launchers can crop it round) |
 
 ## Updating the app
 
