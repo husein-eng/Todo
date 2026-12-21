@@ -446,6 +446,12 @@ html[data-theme] .head{background:var(--surface);border:0;border-radius:10px}
 #v-hist .sum span{font-size:12px}
 #v-hist #allDone{grid-template-columns:repeat(4,minmax(0,1fr))}
 #allDone small{display:none}
+.pzr{flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.pzt{flex:1 1 130px;min-width:0}
+.pzt b{display:block;font-size:15px}
+.pzt small{display:block;color:var(--muted);font-size:12px}
+.pzb{display:flex;gap:6px;margin-left:auto}
+.pzb .btn{min-height:40px;padding:6px 12px;font-size:13px}
 </style>
 </head>
 <body>
@@ -2552,7 +2558,17 @@ function renderPause(){
   $('#pzToL').textContent=L('Sampai tanggal','To');
   $('#pzAdd').textContent=pzEdit?L('Simpan perubahan','Save changes'):L('Tambah jeda','Add pause');
   $('#pzCancel').hidden=!pzEdit;$('#pzCancel').textContent=L('Batal edit','Cancel edit');
-  function row(p){return '<div class="pzr"><span>'+shortDate(p.from)+' &ndash; '+shortDate(p.to)+'</span><span style="display:flex;gap:6px;flex:none"><button class="btn sec" type="button" data-pe="'+esc(p.id)+'">Edit</button><button class="btn sec" type="button" data-pz="'+esc(p.id)+'">'+L('Hapus','Delete')+'</button></span></div>';}
+  function fmt(d,o){return parse(d).toLocaleDateString(LANG==='en'?'en-GB':'id-ID',o);}
+  function range(a,b){
+    var full={day:'numeric',month:'short',year:'numeric'};
+    if(a===b)return fmt(a,full);
+    if(a.slice(0,7)===b.slice(0,7))return parse(a).getDate()+'\u2013'+fmt(b,full);
+    return fmt(a,a.slice(0,4)===b.slice(0,4)?{day:'numeric',month:'short'}:full)+' \u2013 '+fmt(b,full);
+  }
+  function row(p){
+    var n=Math.round((parse(p.to)-parse(p.from))/864e5)+1,st=p.to<todayStr?'':p.from>todayStr?L('akan datang','upcoming'):L('berlangsung','ongoing');
+    return '<div class="pzr"><div class="pzt"><b>'+range(p.from,p.to)+'</b><small>'+n+' '+L('hari',n===1?'day':'days')+(st?' \u00b7 '+st:'')+'</small></div><span class="pzb"><button class="btn sec" type="button" data-pe="'+esc(p.id)+'">Edit</button><button class="btn sec" type="button" data-pz="'+esc(p.id)+'">'+L('Hapus','Delete')+'</button></span></div>';
+  }
   var l=pauseList().sort(function(a,b){return a.from<b.from?1:-1;}),old=l.filter(function(p){return p.to<todayStr;});
   $('#pzList').innerHTML=l.filter(function(p){return p.to>=todayStr;}).map(row).join('')+
     (old.length?'<details class="pzold"'+(pzOpen?' open':'')+'><summary>'+L('Jeda lampau','Past pauses')+' ('+old.length+')</summary>'+old.map(row).join('')+'</details>':'');
