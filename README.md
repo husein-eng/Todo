@@ -13,6 +13,7 @@ A single-file, offline-capable daily to-do app with a morning and evening adhkar
 - **Yearly summary**: in History, totals, all-done days, best streak, and completion by month and category for any year (paused days excluded; deleted tasks are not included).
 - **Category colors**: on the Daily tab, open the Category menu and choose Edit colors. Colors already used by another category are marked but can still be picked. Synced and included in backups.
 - **Color palettes**: Blue (default), Teal, or the original Navy, picked with the dot button next to the theme button. Independent of light/dark, saved per device and included in backups.
+- **Floating tab bar**: a capsule at the bottom (HP and laptop). The active tab expands with its name. It slides down while scrolling and comes back when scrolling stops. On wide screens the content uses the full width.
 - **All-done days**: in History, how many days you finished every task this week, this month, and all time (up to the last 5 years), plus your best streak. These totals do not reset like the day streak.
 - **Paste a list**: paste a whole list and review the parsed tasks before adding. Supports `#category`, `!high`, `!medium`, `!low`, `@daily`, `@monthly`, `@mon,thu`, and `[x]` for done.
 - **Edit repeating tasks per date**: when you edit a repeating task, choose whether the change applies to this date only, only the selected weekdays from this date (for example rename the Friday prayer without touching the other days), this and following dates, or all dates. Past history is kept.
