@@ -427,7 +427,7 @@ body.nvh .bulk{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   body.bk main{padding-bottom:140px}
   .add,.paste{max-width:560px;left:auto;right:36px;border-radius:28px 28px 0 0}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 html[data-pal=b]{--bg:#121212;--surface:#1c1c1c;--surface2:#262626;--line:#333333;--text:#ededed;--muted:#a0a0a0;--accent:#5ea2ff;--on:#08111f}
 html[data-pal=b][data-theme=light]{--bg:#f7f7f7;--surface:#ffffff;--surface2:#ececec;--line:#dcdcdc;--text:#1b1b1b;--muted:#666666;--accent:#1f66d1;--on:#ffffff}
 html[data-pal=b] .greet{color:var(--muted)}
@@ -475,6 +475,24 @@ html[data-theme] .head{background:var(--surface);border:0;border-radius:10px}
 .ybar{height:4px;border-radius:2px;background:var(--surface2);margin-top:4px;overflow:hidden}
 .ybar i{display:block;height:100%;background:var(--accent)}
 .yb .cdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:hsl(var(--h) calc(65% * var(--s,1)) calc(60% + var(--l,0%)))}
+/* kartu kegiatan: tag satu baris penuh */
+.list .item{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto auto;column-gap:4px;align-items:center}
+.list .item .body{display:contents}
+.list .item .txt{grid-column:1;grid-row:1}
+.list .item .ic{grid-row:1;order:unset}
+.list .item .chk{grid-row:1;grid-column:6;margin-left:6px}
+.list .item .meta{grid-column:1/-1;grid-row:2;margin-top:8px}
+.list .item .notebox,.list .item .subs{grid-column:1/-1}
+.list .item .tag{font-size:12px;padding:0 8px}
+/* animasi */
+@keyframes vin{from{opacity:0}to{opacity:1}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+#v-day:not([hidden]),#v-pr:not([hidden]),#v-dz:not([hidden]),#v-hist:not([hidden]),#v-data:not([hidden]){animation:vin .25s ease}
+.hin .chart i{transform-origin:bottom;animation:grow .5s cubic-bezier(.2,.8,.2,1) both}
+.hin .sum>div,.hin #allDone>div{animation:vin .4s ease both}
+.cin .cg button{animation:pop .3s ease both}
+.hin .chart button:nth-child(1) i{animation-delay:20ms}.hin .chart button:nth-child(2) i{animation-delay:40ms}.hin .chart button:nth-child(3) i{animation-delay:60ms}.hin .chart button:nth-child(4) i{animation-delay:80ms}.hin .chart button:nth-child(5) i{animation-delay:100ms}.hin .chart button:nth-child(6) i{animation-delay:120ms}.hin .chart button:nth-child(7) i{animation-delay:140ms}.hin .chart button:nth-child(8) i{animation-delay:160ms}.hin .chart button:nth-child(9) i{animation-delay:180ms}.hin .chart button:nth-child(10) i{animation-delay:200ms}.hin .chart button:nth-child(11) i{animation-delay:220ms}.hin .chart button:nth-child(12) i{animation-delay:240ms}.hin .chart button:nth-child(13) i{animation-delay:260ms}.hin .chart button:nth-child(14) i{animation-delay:280ms}.hin .chart button:nth-child(15) i{animation-delay:300ms}.hin .chart button:nth-child(16) i{animation-delay:320ms}.hin .chart button:nth-child(17) i{animation-delay:340ms}.hin .chart button:nth-child(18) i{animation-delay:360ms}.hin .chart button:nth-child(19) i{animation-delay:380ms}.hin .chart button:nth-child(20) i{animation-delay:400ms}.hin .chart button:nth-child(21) i{animation-delay:420ms}.hin .chart button:nth-child(22) i{animation-delay:440ms}.hin .chart button:nth-child(23) i{animation-delay:460ms}.hin .chart button:nth-child(24) i{animation-delay:480ms}.hin .chart button:nth-child(25) i{animation-delay:500ms}.hin .chart button:nth-child(26) i{animation-delay:520ms}.hin .chart button:nth-child(27) i{animation-delay:540ms}.hin .chart button:nth-child(28) i{animation-delay:560ms}.hin .chart button:nth-child(29) i{animation-delay:580ms}.hin .chart button:nth-child(30) i{animation-delay:600ms}.hin .chart button:nth-child(31) i{animation-delay:620ms}.cin .cg button:nth-child(1){animation-delay:8ms}.cin .cg button:nth-child(2){animation-delay:16ms}.cin .cg button:nth-child(3){animation-delay:24ms}.cin .cg button:nth-child(4){animation-delay:32ms}.cin .cg button:nth-child(5){animation-delay:40ms}.cin .cg button:nth-child(6){animation-delay:48ms}.cin .cg button:nth-child(7){animation-delay:56ms}.cin .cg button:nth-child(8){animation-delay:64ms}.cin .cg button:nth-child(9){animation-delay:72ms}.cin .cg button:nth-child(10){animation-delay:80ms}.cin .cg button:nth-child(11){animation-delay:88ms}.cin .cg button:nth-child(12){animation-delay:96ms}.cin .cg button:nth-child(13){animation-delay:104ms}.cin .cg button:nth-child(14){animation-delay:112ms}.cin .cg button:nth-child(15){animation-delay:120ms}.cin .cg button:nth-child(16){animation-delay:128ms}.cin .cg button:nth-child(17){animation-delay:136ms}.cin .cg button:nth-child(18){animation-delay:144ms}.cin .cg button:nth-child(19){animation-delay:152ms}.cin .cg button:nth-child(20){animation-delay:160ms}.cin .cg button:nth-child(21){animation-delay:168ms}.cin .cg button:nth-child(22){animation-delay:176ms}.cin .cg button:nth-child(23){animation-delay:184ms}.cin .cg button:nth-child(24){animation-delay:192ms}.cin .cg button:nth-child(25){animation-delay:200ms}.cin .cg button:nth-child(26){animation-delay:208ms}.cin .cg button:nth-child(27){animation-delay:216ms}.cin .cg button:nth-child(28){animation-delay:224ms}.cin .cg button:nth-child(29){animation-delay:232ms}.cin .cg button:nth-child(30){animation-delay:240ms}.cin .cg button:nth-child(31){animation-delay:248ms}.cin .cg button:nth-child(32){animation-delay:256ms}.cin .cg button:nth-child(33){animation-delay:264ms}.cin .cg button:nth-child(34){animation-delay:272ms}.cin .cg button:nth-child(35){animation-delay:280ms}.cin .cg button:nth-child(36){animation-delay:288ms}.cin .cg button:nth-child(37){animation-delay:296ms}.cin .cg button:nth-child(38){animation-delay:304ms}.cin .cg button:nth-child(39){animation-delay:312ms}.cin .cg button:nth-child(40){animation-delay:320ms}.cin .cg button:nth-child(41){animation-delay:328ms}.cin .cg button:nth-child(42){animation-delay:336ms}.cin .cg button:nth-child(43){animation-delay:344ms}.cin .cg button:nth-child(44){animation-delay:352ms}.cin .cg button:nth-child(45){animation-delay:360ms}.cin .cg button:nth-child(46){animation-delay:368ms}.cin .cg button:nth-child(47){animation-delay:376ms}.cin .cg button:nth-child(48){animation-delay:384ms}.cin .cg button:nth-child(49){animation-delay:392ms}
 </style>
 </head>
 <body>
@@ -1073,10 +1091,14 @@ function renderHist(){
   $('#histMore').textContent=histMore?'Tampilkan 14 hari':'Tampilkan 30 hari';
   $('#histMore').hidden=!rows;
 }
-$('#calPrev').onclick=function(){calM--;if(calM<0){calM=11;calY--;}renderCal();};
-$('#calNext').onclick=function(){calM++;if(calM>11){calM=0;calY++;}renderCal();};
+$('#calPrev').onclick=function(){calM--;if(calM<0){calM=11;calY--;}renderCal();flash('cin');};
+$('#calNext').onclick=function(){calM++;if(calM>11){calM=0;calY++;}renderCal();flash('cin');};
 
 /* ---------- tabs ---------- */
+function flash(cls){
+  var v=$('#v-hist'),f=window.__fl=window.__fl||{};
+  cls.split(' ').forEach(function(k){v.classList.add(k);clearTimeout(f[k]);f[k]=setTimeout(function(){v.classList.remove(k);},1200);});
+}
 function tab(name){
   try{history.replaceState(null,'',name==='day'?location.pathname+location.search:'#'+name);}catch(e){}
   ['day','pr','dz','hist','data'].forEach(function(n){
@@ -1085,6 +1107,7 @@ function tab(name){
   });
   if(name!=='day'){selMode=false;sel={};$('#bulk').hidden=true;document.body.classList.remove('bk');}
   openPrSheet(false);
+  if(name==='hist')flash('hin cin');
   $('#fab').hidden=name!=='day';
   if(name==='pr')renderPr();
   if(name==='dz')renderDz();
