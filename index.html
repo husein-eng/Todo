@@ -452,6 +452,21 @@ html[data-theme] .head{background:var(--surface);border:0;border-radius:10px}
 .pzt small{display:block;color:var(--muted);font-size:12px}
 .pzb{display:flex;gap:6px;margin-left:auto}
 .pzb .btn{min-height:40px;padding:6px 12px;font-size:13px}
+.ytiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.ytiles>div{background:var(--bg);border-radius:8px;padding:10px 6px;text-align:center}
+.ytiles b{display:block;font-size:22px;color:var(--accent)}
+.ytiles span{display:block;font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.ycols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 24px}
+.ycols>div{min-width:0}
+.ycols h4{margin:14px 0 4px;font-size:13px;color:var(--muted)}
+.yb{padding:6px 0}
+.ybt{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.ybt>span:first-child{min-width:0;overflow-wrap:anywhere}
+.ybt>span:last-child{flex:none}
+.ybt small{display:inline-block;min-width:68px;text-align:right;color:var(--muted);font-size:12px}
+.ybar{height:4px;border-radius:2px;background:var(--surface2);margin-top:4px;overflow:hidden}
+.ybar i{display:block;height:100%;background:var(--accent)}
+.yb .cdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:hsl(var(--h) calc(65% * var(--s,1)) calc(60% + var(--l,0%)))}
 </style>
 </head>
 <body>
@@ -2499,13 +2514,17 @@ function renderYear(){
   $('#yrT').textContent=L('Ringkasan tahunan','Yearly summary');
   if(!$('#yr').open){$('#yrBody').innerHTML='';return;}
   var r=yearStats(yrSel);
-  function row(a,o){return '<div class="yrow"><span>'+a+'</span><b>'+(o.t?Math.round(o.n/o.t*100)+'% ('+o.n+'/'+o.t+')':'&ndash;')+'</b></div>';}
+  function row(a,o,vars){
+    var pc=o.t?Math.round(o.n/o.t*100):0;
+    return '<div class="yb"'+(vars?' style="'+vars+'"':'')+'><div class="ybt"><span>'+(vars?'<i class="cdot"></i>':'')+a+'</span><span><b>'+(o.t?pc+'%':'&ndash;')+'</b><small>'+(o.t?o.n+'/'+o.t:'')+'</small></span></div><div class="ybar"><i style="width:'+pc+'%"></i></div></div>';
+  }
+  function tile(v,l){return '<div><b>'+v+'</b><span>'+l+'</span></div>';}
+  var months=r.m.map(function(o,i){return row(new Date(yrSel,i,1).toLocaleDateString(LANG,{month:'long'}),o);}).join('');
+  var cats=Object.keys(r.cats).sort(function(a,b){return r.cats[b].t-r.cats[a].t;}).map(function(k){var c=k.slice(1);return row(esc(c||L('Tanpa kategori','No category')),r.cats[k],c?catVars(c):'--h:0;--s:0;--l:0%');}).join('');
   $('#yrBody').innerHTML='<div class="ynav"><button class="btn sec" type="button" data-y="-1" aria-label="'+L('Tahun sebelumnya','Previous year')+'">&lsaquo;</button><b>'+yrSel+'</b><button class="btn sec" type="button" data-y="1" aria-label="'+L('Tahun berikutnya','Next year')+'"'+(yrSel>=+todayStr.slice(0,4)?' disabled':'')+'>&rsaquo;</button></div>'+
-    row(L('Total selesai','Total completed'),{n:r.done,t:r.total})+
-    '<div class="yrow"><span>'+L('Hari selesai semua','All-done days')+'</span><b>'+r.all+'</b></div>'+
-    '<div class="yrow"><span>'+L('Rekor beruntun','Best streak')+'</span><b>'+r.best+'</b></div>'+
-    '<p><b>'+L('Per bulan','By month')+'</b></p>'+r.m.map(function(o,i){return row(new Date(yrSel,i,1).toLocaleDateString(LANG,{month:'long'}),o);}).join('')+
-    '<p><b>'+L('Per kategori','By category')+'</b></p>'+Object.keys(r.cats).sort(function(a,b){return r.cats[b].t-r.cats[a].t;}).map(function(k){return row(esc(k.slice(1)||L('Tanpa kategori','No category')),r.cats[k]);}).join('');
+    (r.total?'<div class="ytiles">'+tile(Math.round(r.done/r.total*100)+'%',L('selesai','completed')+' ('+r.done+'/'+r.total+')')+tile(r.all,L('hari selesai semua','all-done days'))+tile(r.best,L('rekor beruntun','best streak'))+'</div>'+
+    '<div class="ycols"><div><h4>'+L('Per bulan','By month')+'</h4>'+months+'</div><div><h4>'+L('Per kategori','By category')+'</h4>'+cats+'</div></div>'
+    :'<p>'+L('Belum ada data di tahun ini.','No data for this year.')+'</p>');
 }
 $('#yr').ontoggle=renderYear;
 $('#yrBody').onclick=function(e){var b=e.target.closest('[data-y]');if(b){yrSel+=+b.dataset.y;renderYear();}};
