@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var APP_VERSION='38';
+var APP_VERSION='39';
 var KEY='todo-harian-v1';
 var state={tasks:[],sort:'priority',tpls:[]};
 var memOnly=false;
@@ -409,11 +409,27 @@ function renderDayChips(){
     return '<button type="button" data-d="'+d+'" aria-pressed="'+(fDays.indexOf(d)>=0)+'">'+HARI[d].slice(0,3)+'</button>';
   }).join('');
 }
+var SEGP=[['3','Tinggi','High'],['2','Sedang','Medium'],['1','Rendah','Low']],SEGR=[['none','Sekali','Once'],['daily','Harian','Daily'],['weekly','Mingguan','Weekly'],['monthly','Bulanan','Monthly']];
+function segSync(){
+  function draw(box,sel,list){
+    var cur=$(sel).value;
+    box.innerHTML=list.map(function(o){return '<button type="button" data-v="'+o[0]+'" aria-pressed="'+(cur===o[0])+'">'+L(o[1],o[2])+'</button>';}).join('');
+  }
+  draw($('#segPri'),'#fPri',SEGP);draw($('#segRep'),'#fRep',SEGR);
+  $('#flPri').textContent=L('Prioritas','Priority');$('#flRep').textContent=L('Ulangi','Repeat');
+  $('#flCat').textContent=L('Kategori','Category');$('#flNote').textContent=L('Catatan','Notes');
+  $('#fTitle').textContent=editing?L('Ubah kegiatan','Edit task'):L('Kegiatan baru','New task');
+  $('#fClose').setAttribute('aria-label',L('Tutup','Close'));
+}
+$('#segPri').onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;$('#fPri').value=b.dataset.v;segSync();};
+$('#segRep').onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;$('#fRep').value=b.dataset.v;updateRep();};
+$('#fClose').onclick=function(){resetForm();};
 function updateRep(){
   var weekly=$('#fRep').value==='weekly';
   if(weekly&&!fDays.length)fDays=[parse(cur).getDay()];
   $('#fDays').hidden=!weekly;
   if(weekly)renderDayChips();
+  segSync();
 }
 $('#fRep').onchange=updateRep;
 $('#fDays').onclick=function(e){
@@ -428,7 +444,7 @@ function resetForm(){
   $('#f').reset();
   $('#fPri').value='2';$('#fRep').value='none';renderCatSug();
   $('#fDays').hidden=true;
-  $('#more').open=false;$('#fBtn').textContent='Tambah';
+  $('#fBtn').textContent='Tambah';segSync();
   $('#fCancel').hidden=true;
 }
 $('#f').onsubmit=function(e){
@@ -1025,7 +1041,7 @@ var DICT={
 'Cari kegiatan, kategori, atau catatan':'Search tasks, categories, or notes',
 'Pagi:\n- Olahraga @harian\n- Minum vitamin #kesehatan !tinggi\nKantor:\n1. Balas email\n[x] Rapat tim @senin,kamis':'Morning:\n- Exercise @daily\n- Take vitamins #health !high\nOffice:\n1. Reply to email\n[x] Team meeting @mon,thu',
 'Prioritas bawaan':'Default priority','Kategori bawaan':'Default category','Pengulangan bawaan':'Default repeat',
-'Tambah kegiatan':'Add task','Pengulangan':'Repeat','Catatan (opsional)':'Notes (optional)',
+'Tambah kegiatan':'Add task','Kegiatan baru':'New task','Ubah kegiatan':'Edit task','Ulangi':'Repeat','Pengulangan':'Repeat','Catatan (opsional)':'Notes (optional)',
 'Bulan sebelumnya':'Previous month','Bulan berikutnya':'Next month','Token GitHub':'GitHub token',
 'Kata sandi enkripsi':'Encryption password','Tempel data cadangan di sini':'Paste backup data here',
 'Sen':'Mon','Sel':'Tue','Rab':'Wed','Kam':'Thu','Jum':'Fri','Sab':'Sat','Min':'Sun',
@@ -1143,6 +1159,7 @@ function setLang(l,init){
   if(!init){try{localStorage.setItem('todo-lang',l);}catch(e){}}
   document.documentElement.lang=l;
   if(!init){if(!$('#v-hist').hidden)renderHist();else if(!$('#v-day').hidden)renderDay();renderVer();}
+  segSync();
   document.title=L('To-Do Harian','Daily To-Do');
   var tbr=document.querySelector('.tabs div');if(tbr)tbr.setAttribute('data-brand',L('To-Do Harian','Daily To-Do'));
   setArr();
@@ -1932,7 +1949,7 @@ $('#list').onclick=function(e){
     $('#fRep').value=t.rec?(t.freq||'daily'):'none';
     fDays=t.rec&&(t.freq==='weekly')?weekDays(t).slice():[];
     updateRep();
-    document.body.classList.add('sh');$('#more').open=true;$('#fBtn').textContent='Simpan';$('#fCancel').hidden=false;
+    document.body.classList.add('sh');$('#fBtn').textContent='Simpan';segSync();$('#fCancel').hidden=false;
     $('#fText').focus();window.scrollTo(0,0);
   }else if(act==='del'){
     askDelete(t);

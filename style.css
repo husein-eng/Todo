@@ -494,3 +494,36 @@ html[data-theme] .head{background:var(--surface);border:0;border-radius:10px}
   .list .item .meta{grid-column:2;grid-row:1;margin:0}
   .list .item .chk{grid-column:6}
 }
+
+/* ---- Form tambah/ubah (v39): berlabel, tombol pilihan; laptop = dialog di tengah ---- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.add select.sr{position:absolute;left:0;top:0;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;pointer-events:none}
+.add,.paste{border-radius:16px 16px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.fh{display:flex;align-items:center;justify-content:space-between}
+.fh b{font-size:17px}
+.fx{width:40px;height:40px;margin-right:-8px;border:0;background:none;color:var(--muted);display:grid;place-items:center;border-radius:10px}
+.fx svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#fText{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 2px;font-size:19px;min-height:52px}
+#fText:focus{border-bottom-color:var(--accent)}
+.fgrid{display:grid;grid-template-columns:1fr;gap:0 24px}
+.flb{font-size:12px;color:var(--muted);margin:14px 0 6px;letter-spacing:.04em;text-transform:uppercase}
+.fseg{display:flex;border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.fseg button{flex:1;min-width:0;min-height:38px;border:0;border-radius:7px;background:none;color:var(--muted);font-size:14px;padding:0 4px}
+.fseg button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);font-weight:700}
+.add .fc input[type=text],.add .fc textarea{background:transparent;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:10px 12px;font-size:15px}
+.add .fc textarea{min-height:60px}
+.add input:focus,.add textarea:focus{border-color:var(--accent)}
+.fgrid .daychips{margin-top:10px}
+.daychips button{border-radius:10px}
+.catsug{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.add .act,.paste .act{margin-top:18px}
+.add .btn,.paste .btn{border-radius:10px;min-height:46px}
+.add .btn.sec,.paste .btn.sec{background:transparent;border-color:transparent;color:var(--muted)}
+.paste textarea,.paste select,.paste input[type=text]{border-radius:10px;background:transparent}
+@media(min-width:900px){
+  .add,.paste{left:50%;right:auto;top:50%;bottom:auto;width:680px;max-width:calc(100vw - 48px);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.4);padding:20px 26px 22px;transform:translate(-50%,-50%)}
+  .add{transform:translate(-50%,-46%);opacity:0;transition:transform .2s,opacity .2s,visibility 0s .2s}
+  body.sh .add{transform:translate(-50%,-50%);opacity:1;transition-delay:0s}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .fgrid .full{grid-column:1/-1}
+}

@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Daily To-Do</title>
 <script>try{var m=localStorage.getItem('todo-theme')||'dark',r=m==='auto'?(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):m;document.documentElement.setAttribute('data-theme',r);document.documentElement.setAttribute('data-pal',localStorage.getItem('todo-palette')||'b');}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=39">
 </head>
 <body>
 <main>
@@ -84,26 +84,31 @@
     </div>
 
     <form class="add" id="f" autocomplete="off">
+      <div class="fh"><b id="fTitle">Kegiatan baru</b><button type="button" class="fx" id="fClose" aria-label="Tutup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <input type="text" id="fText" placeholder="Tambah kegiatan" maxlength="200" required>
-      <details class="more" id="more"><summary>Opsi: prioritas, kategori, ulangi, catatan</summary>
-      <div class="row">
-        <select id="fPri" class="full" aria-label="Prioritas">
-          <option value="3">Prioritas tinggi</option>
-          <option value="2" selected>Prioritas sedang</option>
-          <option value="1">Prioritas rendah</option>
-        </select>
-        <input type="text" id="fCat" class="full" placeholder="Kategori (pisahkan dengan koma)" maxlength="120" autocomplete="off">
-        <div class="catsug full" id="catSug"></div>
-        <select id="fRep" class="full" aria-label="Pengulangan">
-          <option value="none">Sekali saja</option>
-          <option value="daily">Ulangi setiap hari</option>
-          <option value="weekly">Ulangi mingguan (pilih hari)</option>
-          <option value="monthly">Ulangi bulanan (tanggal yang sama)</option>
-        </select>
-        <div class="daychips full" id="fDays" hidden></div>
-        <textarea id="fNote" class="full" placeholder="Catatan (opsional)" maxlength="1000"></textarea>
-        <textarea id="fSub" class="full" placeholder="Checklist (satu per baris)" maxlength="1000"></textarea>
-      </div></details>
+      <div class="more" id="more">
+        <div class="fgrid">
+          <div class="fc"><div class="flb" id="flPri">Prioritas</div><div class="fseg" id="segPri" role="group"></div>
+            <select id="fPri" class="sr" tabindex="-1" aria-hidden="true">
+              <option value="3">Prioritas tinggi</option>
+              <option value="2" selected>Prioritas sedang</option>
+              <option value="1">Prioritas rendah</option>
+            </select></div>
+          <div class="fc"><div class="flb" id="flRep">Ulangi</div><div class="fseg" id="segRep" role="group"></div>
+            <select id="fRep" class="sr" tabindex="-1" aria-hidden="true">
+              <option value="none">Sekali saja</option>
+              <option value="daily">Ulangi setiap hari</option>
+              <option value="weekly">Ulangi mingguan (pilih hari)</option>
+              <option value="monthly">Ulangi bulanan (tanggal yang sama)</option>
+            </select></div>
+          <div class="daychips full" id="fDays" hidden></div>
+          <div class="fc full"><div class="flb" id="flCat">Kategori</div>
+            <input type="text" id="fCat" placeholder="Kategori (pisahkan dengan koma)" maxlength="120" autocomplete="off">
+            <div class="catsug" id="catSug"></div></div>
+          <div class="fc"><div class="flb" id="flNote">Catatan</div><textarea id="fNote" placeholder="Catatan (opsional)" maxlength="1000"></textarea></div>
+          <div class="fc"><div class="flb">Checklist</div><textarea id="fSub" placeholder="Checklist (satu per baris)" maxlength="1000"></textarea></div>
+        </div>
+      </div>
       <datalist id="cats"></datalist>
       <div class="act">
         <button class="btn pri" type="submit" id="fBtn">Tambah</button>
@@ -300,9 +305,9 @@
 </div></nav>
 
 <!-- Adhan, Copyright (c) 2016 Batoul Apps, MIT License, https://github.com/batoulapps/adhan-js -->
-<script src="adhan.js?v=38"></script>
-<script src="data-dzikir.js?v=38"></script>
-<script src="app.js?v=38"></script>
+<script src="adhan.js?v=39"></script>
+<script src="data-dzikir.js?v=39"></script>
+<script src="app.js?v=39"></script>
 <script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js').catch(function(){});}</script>
 </body>
 </html>

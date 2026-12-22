@@ -1,5 +1,5 @@
-var C='todo-harian-v38';
-var ASSETS=['./','index.html','manifest.webmanifest','icon-192.png','style.css?v=38','adhan.js?v=38','data-dzikir.js?v=38','app.js?v=38','icon-512.png','icon-maskable-512.png'];
+var C='todo-harian-v39';
+var ASSETS=['./','index.html','manifest.webmanifest','icon-192.png','style.css?v=39','adhan.js?v=39','data-dzikir.js?v=39','app.js?v=39','icon-512.png','icon-maskable-512.png'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(C).then(function(c){return c.addAll(ASSETS);}).then(function(){return self.skipWaiting();}));
 });

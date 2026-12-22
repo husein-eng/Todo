@@ -16,6 +16,7 @@ A single-file, offline-capable daily to-do app with a morning and evening adhkar
 - **Floating tab bar**: a capsule at the bottom (HP and laptop). The active tab expands with its name. It slides down while scrolling and comes back when scrolling stops. On wide screens the content uses the full width.
 - **Smooth transitions**: tabs fade in, and the History chart and calendar appear gradually. Disabled automatically when the device has "reduce motion" turned on.
 - **Wide screens**: the Daily list becomes a single table-like column (title, tags, actions, check). Phones are unchanged.
+- **Add/edit task form**: labeled sections with segmented buttons for priority and repeat, colored category suggestions, a dialog in the center on wide screens (two columns), and a bottom sheet on phones. The "Paste list" sheet matches.
 - **All-done days**: in History, how many days you finished every task this week, this month, and all time (up to the last 5 years), plus your best streak. These totals do not reset like the day streak.
 - **Paste a list**: paste a whole list and review the parsed tasks before adding. Supports `#category`, `!high`, `!medium`, `!low`, `@daily`, `@monthly`, `@mon,thu`, and `[x]` for done.
 - **Edit repeating tasks per date**: when you edit a repeating task, choose whether the change applies to this date only, only the selected weekdays from this date (for example rename the Friday prayer without touching the other days), this and following dates, or all dates. Past history is kept.
