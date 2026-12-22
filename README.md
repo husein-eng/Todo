@@ -140,3 +140,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Files and releasing
+
+- `index.html` (markup), `style.css`, `app.js` (all logic), `data-dzikir.js` (adhkar text), `adhan.js` (prayer-time library), `sw.js` (offline cache), `manifest.webmanifest` and three icons. Upload **all of them** when releasing; `tools/` and `tests/` are for development only.
+- The current version is shown in the Data tab. If it says the cache is still an older version, close and reopen the app.
+- Release: `node tools/rilis.js <number> --tes` (syncs the version everywhere, checks files, runs all tests).

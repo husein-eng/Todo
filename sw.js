@@ -1,5 +1,5 @@
-var C='todo-harian-v36';
-var ASSETS=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png'];
+var C='todo-harian-v38';
+var ASSETS=['./','index.html','manifest.webmanifest','icon-192.png','style.css?v=38','adhan.js?v=38','data-dzikir.js?v=38','app.js?v=38','icon-512.png','icon-maskable-512.png'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(C).then(function(c){return c.addAll(ASSETS);}).then(function(){return self.skipWaiting();}));
 });
@@ -11,7 +11,7 @@ self.addEventListener('activate',function(e){
 self.addEventListener('fetch',function(e){
   var r=e.request;
   if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin)return; // API GitHub tidak disentuh
-  e.respondWith(caches.match(r,{ignoreSearch:true}).then(function(hit){
+  e.respondWith(caches.match(r,{ignoreSearch:r.mode==='navigate'}).then(function(hit){
     var net=fetch(r).then(function(res){
       if(res&&res.ok){var cp=res.clone();caches.open(C).then(function(c){c.put(r,cp);});}
       return res;
