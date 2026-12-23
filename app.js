@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var APP_VERSION='39';
+var APP_VERSION='1.0',APP_BUILD='20261223-0359';
 var KEY='todo-harian-v1';
 var state={tasks:[],sort:'priority',tpls:[]};
 var memOnly=false;
@@ -1837,11 +1837,12 @@ function pickColor(c){
 /* ---------- nomor versi ---------- */
 function renderVer(){
   var el=$('#verInfo');if(!el)return;
-  el.textContent=L('Versi ','Version ')+APP_VERSION;
+  var b=APP_BUILD,dt=new Date(+b.slice(0,4),+b.slice(4,6)-1,+b.slice(6,8)).toLocaleDateString(LANG==='en'?'en-GB':'id-ID',{day:'numeric',month:'short',year:'numeric'});
+  el.textContent=L('Versi ','Version ')+APP_VERSION+' \u00b7 '+dt;
   if(!window.caches||!caches.keys)return;
   caches.keys().then(function(ks){
-    var v=ks.filter(function(k){return k.indexOf('todo-harian-v')===0;}).map(function(k){return k.slice(13);});
-    if(v.length&&v.indexOf(APP_VERSION)<0)el.textContent+=' \u00b7 '+L('cache masih v','cache is still v')+v[0]+L(': tutup lalu buka aplikasi lagi',': close and reopen the app');
+    var v=ks.filter(function(k){return k.indexOf('todo-harian-')===0;}).map(function(k){return k.slice(12);});
+    if(v.length&&v.indexOf(APP_BUILD)<0)el.textContent+=' \u00b7 '+L('cache lama masih aktif: tutup lalu buka aplikasi lagi','old cache still active: close and reopen the app');
   }).catch(function(){});
 }
 

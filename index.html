@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b0d1a">
+<meta name="theme-color" content="#121212">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Daily To-Do</title>
 <script>try{var m=localStorage.getItem('todo-theme')||'dark',r=m==='auto'?(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):m;document.documentElement.setAttribute('data-theme',r);document.documentElement.setAttribute('data-pal',localStorage.getItem('todo-palette')||'b');}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=39">
+<link rel="stylesheet" href="style.css?v=20261223-0359">
 </head>
 <body>
 <main>
@@ -241,6 +241,7 @@
 
   <!-- Data -->
   <section id="v-data" hidden>
+    <p class="hint" id="verInfo"></p>
     <div class="card" id="pinCard"><p><b>Kunci aplikasi (PIN)</b></p>
       <p>PIN melindungi token dan kata sandi sinkron serta menutup layar. Data kegiatan di perangkat tidak dienkripsi.</p>
       <p id="pinStat"></p>
@@ -281,8 +282,7 @@
       <p>Hapus semua kegiatan dan riwayat di perangkat ini.</p>
       <button class="btn dng" id="wipe">Hapus semua data</button>
     </div>
-    <p class="hint" id="verInfo"></p>
-</section>
+  </section>
 </main>
 
 <div class="lockov" id="lock" hidden><div class="lockbox">
@@ -305,9 +305,9 @@
 </div></nav>
 
 <!-- Adhan, Copyright (c) 2016 Batoul Apps, MIT License, https://github.com/batoulapps/adhan-js -->
-<script src="adhan.js?v=39"></script>
-<script src="data-dzikir.js?v=39"></script>
-<script src="app.js?v=39"></script>
+<script src="adhan.js?v=20261223-0359"></script>
+<script src="data-dzikir.js?v=20261223-0359"></script>
+<script src="app.js?v=20261223-0359"></script>
 <script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js').catch(function(){});}</script>
 </body>
 </html>
