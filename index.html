@@ -11,8 +11,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Daily To-Do</title>
-<script>try{var m=localStorage.getItem('todo-theme')||'dark',r=m==='auto'?(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):m;document.documentElement.setAttribute('data-theme',r);document.documentElement.setAttribute('data-pal',localStorage.getItem('todo-palette')||'b');}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=20261223-0359">
+<script>var h0=document.documentElement;h0.setAttribute('data-theme','dark');h0.setAttribute('data-pal','b');try{var m=localStorage.getItem('todo-theme')||'dark',r=m==='auto'?(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):m;h0.setAttribute('data-theme',r);}catch(e){}try{var p0=localStorage.getItem('todo-palette');h0.setAttribute('data-pal',p0==='a'||p0==='c'?p0:'b');}catch(e){}</script>
+<link rel="stylesheet" href="style.css?v=20261224-0946">
 </head>
 <body>
 <main>
@@ -295,7 +295,7 @@
 <div class="scrim" id="scrim"></div>
 <button class="fab" id="fab" aria-label="Tambah kegiatan">+</button>
 <div class="bulk" id="bulk" hidden><span id="bCount"></span><button class="chip" data-b="all">Semua</button><button class="chip" data-b="done">Selesai</button><button class="chip" data-b="miss">Terlewat</button><button class="chip" data-b="cat">Kategori</button><button class="chip" data-b="move">Pindah</button><button class="chip" data-b="del">Hapus</button><button class="chip" data-b="exit">Batal</button></div>
-<button class="undo" id="undo" hidden>Urungkan</button>
+<button class="undo" id="undo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg><span>Urungkan</span></button>
 <nav class="tabs" role="tablist"><div data-brand="Daily To-Do">
   <button role="tab" id="t-day" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 12l3 3 5-6"/></svg><span>Harian</span></button>
   <button role="tab" id="t-pr" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><span>Sholat</span></button>
@@ -305,9 +305,9 @@
 </div></nav>
 
 <!-- Adhan, Copyright (c) 2016 Batoul Apps, MIT License, https://github.com/batoulapps/adhan-js -->
-<script src="adhan.js?v=20261223-0359"></script>
-<script src="data-dzikir.js?v=20261223-0359"></script>
-<script src="app.js?v=20261223-0359"></script>
+<script src="adhan.js?v=20261224-0946"></script>
+<script src="data-dzikir.js?v=20261224-0946"></script>
+<script src="app.js?v=20261224-0946"></script>
 <script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js').catch(function(){});}</script>
 </body>
 </html>

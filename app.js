@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var APP_VERSION='1.0',APP_BUILD='20261223-0359';
+var APP_VERSION='1.0',APP_BUILD='20261224-0946';
 var KEY='todo-harian-v1';
 var state={tasks:[],sort:'priority',tpls:[]};
 var memOnly=false;
