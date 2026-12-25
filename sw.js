@@ -1,5 +1,5 @@
-var C='todo-harian-20261224-0946';
-var ASSETS=['./','index.html','manifest.webmanifest','icon-192.png','style.css?v=20261224-0946','adhan.js?v=20261224-0946','data-dzikir.js?v=20261224-0946','app.js?v=20261224-0946','icon-512.png','icon-maskable-512.png'];
+var C='todo-harian-20261225-0105';
+var ASSETS=['./','index.html','manifest.webmanifest','icon-192.png','style.css?v=20261225-0105','adhan.js?v=20261225-0105','data-dzikir.js?v=20261225-0105','app.js?v=20261225-0105','icon-512.png','icon-maskable-512.png'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(C).then(function(c){return c.addAll(ASSETS);}).then(function(){return self.skipWaiting();}));
 });

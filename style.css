@@ -434,6 +434,12 @@ html[data-pal=c]{--bg:#0f1720;--surface:#182330;--surface2:#22303f;--line:#30425
 html[data-pal=c][data-theme=light]{--bg:#f2f5f8;--surface:#ffffff;--surface2:#e6ecf1;--line:#d3dce4;--text:#16232f;--muted:#5a6b7b;--accent:#0f766e;--on:#ffffff}
 html[data-pal=c] .greet{color:var(--muted)}
 html[data-pal=c] .fab{box-shadow:0 8px 22px rgba(0,0,0,.35)}
+html[data-pal=v]{--bg:#14121a;--surface:#1d1a26;--surface2:#282434;--line:#38334a;--text:#eeeaf6;--muted:#a39db8;--accent:#a78bfa;--on:#140b2e}
+html[data-pal=v][data-theme=light]{--bg:#f6f4fb;--surface:#ffffff;--surface2:#ebe7f5;--line:#dcd6ec;--text:#1f1a33;--muted:#6b6585;--accent:#6d3fd9;--on:#ffffff}
+html[data-pal=g]{--bg:#121212;--surface:#1c1c1c;--surface2:#262626;--line:#333333;--text:#ededed;--muted:#a0a0a0;--accent:#e8e8e8;--on:#121212}
+html[data-pal=g][data-theme=light]{--bg:#f7f7f7;--surface:#ffffff;--surface2:#ececec;--line:#dcdcdc;--text:#1b1b1b;--muted:#666666;--accent:#222222;--on:#ffffff}
+html[data-pal=v] .greet,html[data-pal=g] .greet{color:var(--muted)}
+html[data-pal=v] .fab,html[data-pal=g] .fab{box-shadow:0 8px 22px rgba(0,0,0,.35)}
 /* tata letak ringkas */
 :root{--serif:var(--sans)}
 html[data-theme] .head{background:var(--surface);border:0;border-radius:10px}
@@ -553,3 +559,12 @@ html[data-theme=dark] .undo{background:var(--accent);border-color:var(--accent);
   .ddm{left:0;right:auto;width:max-content;min-width:100%;max-width:320px}
   .orow{gap:24px}
 }
+
+/* ---- Pemilih palet: pop-up kartu pratinjau ---- */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.pcard{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--text);font:inherit;text-align:left}
+.pcard[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.pcard b{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:14px}
+.pcard .pm{display:flex;flex-direction:column;justify-content:center;gap:5px;height:46px;padding:8px;border-radius:8px}
+.pcard .pm i{display:block;height:7px;border-radius:4px}
+@media(min-width:900px){.modal.ppick{max-width:560px}.pgrid{grid-template-columns:repeat(3,1fr)}}
