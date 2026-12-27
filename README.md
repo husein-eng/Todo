@@ -68,25 +68,21 @@ The app works fully without sync. To sync, open the **Data** tab and connect a G
 
 ## Repository files
 
-Keep all of these files together in the repository root.
-
 | File | Purpose |
 |---|---|
-| `index.html` | The page structure, plus two tiny scripts (theme at start-up and service worker registration) |
+| `index.html` | The page structure |
 | `style.css` | All styles, including the color palettes |
 | `app.js` | All app logic |
 | `data-dzikir.js` | The adhkar text (Arabic, Indonesian, English) |
 | `adhan.js` | The Adhan prayer-time library (MIT) |
-| `sw.js` | Service worker for offline use; its cache name changes on every release |
+| `sw.js` | Service worker for offline use |
 | `manifest.webmanifest` | Lets the app be installed to the home screen |
-| `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | App icons (the maskable one keeps its artwork inside the safe area so launchers can crop it round) |
+| `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | App icons |
 | `README.md` | This file |
-
-Upload all of these files together; if one is missing, the app may not load.
 
 ## Updating the app
 
-Upload every changed file in a single commit (**Add file, Upload files**). `sw.js` and `index.html` change on every release, so when in doubt upload all of them. Then open the app twice, or hard refresh (Ctrl+Shift+R), to see the new version. The top of the **Data** tab shows the version and build date; if it says an old cache is still active, close and reopen the app.
+The app updates itself. Open it twice, or hard refresh (Ctrl+Shift+R), to see a new version. The version and build date are shown at the top of the **Data** tab.
 
 ## About the adhkar content
 
