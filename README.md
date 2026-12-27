@@ -1,6 +1,6 @@
 # Todo: daily planner
 
-A single-file, offline-capable daily to-do app with a morning and evening adhkar tab. It runs entirely in the browser: no server, no account, no tracking.
+An offline-capable daily to-do app with a prayer-times tab and a morning and evening adhkar tab. It is a plain static site (HTML, CSS and JavaScript, no build step) that runs entirely in the browser: no server, no account, no tracking.
 
 **Open the app:** https://husein-eng.github.io/Todo/
 
@@ -9,13 +9,11 @@ A single-file, offline-capable daily to-do app with a morning and evening adhkar
 - **Daily planner**: tasks per date with priority, one or more categories (each gets its own color, from a palette of 144 combinations), notes, checklists, and repeat rules (daily, weekly on chosen days, monthly).
 - **Done, on target or off target**: mark a task done, then flag it as "off target" when it was done but not as planned (for example, praying but not at the mosque). Tasks you did not do can be marked as **missed** (single or in multi-select); missed tasks count as not done in the percentages and can be hidden separately from done ones.
 - **Week strip, history, and weekly summary**: jump between days, monthly calendar, color-coded 14-day chart and by-date list (bars change color by completion: 0%, 1 to 39%, 40 to 69%, 70 to 99%, 100%), streaks, per-category stats, and a summary of this week against the last one. The by-date list shows the last 14 days with a button to expand it to 30; the calendar can still browse older months.
+- **Pause per task**: tap the ⏸ Pause tag on any task for quick options (today only, 3 or 7 days, chosen dates, or until you resume), or use the Pause section in the edit form. A paused task stays in place, can still be ticked, and is left out of percentages, charts, category stats and summaries. It works alongside whole-day pauses.
 - **Pause**: in History (ranges can be edited; finished ones are folded under Past pauses), add date ranges (past or future, up to 366 days each) such as holidays. Paused days are left out of percentages, charts, category stats, the weekly summary and all-done totals, and they do not break your streak. Tasks stay visible and can still be checked. Adhkar history is not affected. Pauses are synced and included in backups; update every device first.
 - **Yearly summary**: in History, totals, all-done days, best streak, and completion by month and category for any year (paused days excluded; deleted tasks are not included).
 - **Category colors**: on the Daily tab, open the Category menu and choose Edit colors. Colors already used by another category are marked but can still be picked. Synced and included in backups.
-- **Color palettes**: Blue (default), Teal, or the original Navy, picked with the dot button next to the theme button. Independent of light/dark, saved per device and included in backups.
-- **Floating tab bar**: a capsule at the bottom (HP and laptop). The active tab expands with its name. It slides down while scrolling and comes back when scrolling stops. On wide screens the content uses the full width.
-- **Smooth transitions**: tabs fade in, and the History chart and calendar appear gradually. Disabled automatically when the device has "reduce motion" turned on.
-- **Wide screens**: the Daily list becomes a single table-like column (title, tags, actions, check). Phones are unchanged.
+- **Color palettes**: Blue (default), Teal, Default (navy), Violet, or Graphite, picked in a card dialog opened with the dot button next to the theme button. Independent of light/dark, saved per device and included in backups.
 - **All-done days**: in History, how many days you finished every task this week, this month, and all time (up to the last 5 years), plus your best streak. These totals do not reset like the day streak.
 - **Paste a list**: paste a whole list and review the parsed tasks before adding. Supports `#category`, `!high`, `!medium`, `!low`, `@daily`, `@monthly`, `@mon,thu`, and `[x]` for done.
 - **Edit repeating tasks per date**: when you edit a repeating task, choose whether the change applies to this date only, only the selected weekdays from this date (for example rename the Friday prayer without touching the other days), this and following dates, or all dates. Past history is kept.
@@ -46,14 +44,14 @@ The app works fully without sync. To sync, open the **Data** tab and connect a G
 
 ## Backup
 
-- In the **Data** tab, **Download backup** or **Copy data** saves everything that matters: tasks (with checklists, done, off-target and missed states), manual order, templates, category colors, adhkar counts and history, view settings, theme, language, and your prayer location. Importing a backup restores all of it. Older backup files still import.
+- In the **Data** tab, **Download backup** or **Copy data** saves everything that matters: tasks (with checklists, done, off-target and missed states), manual order, templates, category colors, whole-day pauses and per-task pauses, adhkar counts and history, view settings, theme, color palette, language, and your prayer location. Importing a backup restores all of it. Older backup files still import.
 - The backup **never includes** your sync token, sync password, or PIN.
 - Sync is not a backup: a task deleted on one device is deleted on the others. A banner reminds you to back up if you have never done so after 7 days, and again after 30 days.
 
 ## Prayer times
 
 - Open the **Prayer** tab. Times for Fajr, Dhuhr, Asr, Maghrib, and Isha are calculated on your device with the [Adhan](https://github.com/batoulapps/adhan-js) library, so they work without internet. Sunrise is shown as a reference.
-- The default location is Surakarta. Tap **Location and method** to open a panel where you can choose another city, use your device location, or enter coordinates. Choose the calculation method (Kemenag Indonesia approximation, Singapore/MUIS, Muslim World League, or Umm al-Qura) and the Asr convention (standard or Hanafi).
+- A default location is preselected. Tap **Location and method** to open a panel where you can choose another city, use your device location, or enter coordinates. Choose the calculation method (Kemenag Indonesia approximation, Singapore/MUIS, Muslim World League, or Umm al-Qura) and the Asr convention (standard or Hanafi).
 - The location is stored only in your browser. Times follow the device time zone.
 - **Results are approximate.** They can differ by 1 to 2 minutes from the official Kemenag schedule or your local mosque. The Kemenag option uses the 20 and 18 degree angles with a 2-minute precaution, which is an approximation of the official method. Please check against a schedule you trust.
 
@@ -70,16 +68,25 @@ The app works fully without sync. To sync, open the **Data** tab and connect a G
 
 ## Repository files
 
+Keep all of these files together in the repository root.
+
 | File | Purpose |
 |---|---|
-| `index.html` | The whole app (HTML, CSS, JavaScript) |
+| `index.html` | The page structure, plus two tiny scripts (theme at start-up and service worker registration) |
+| `style.css` | All styles, including the color palettes |
+| `app.js` | All app logic |
+| `data-dzikir.js` | The adhkar text (Arabic, Indonesian, English) |
+| `adhan.js` | The Adhan prayer-time library (MIT) |
+| `sw.js` | Service worker for offline use; its cache name changes on every release |
 | `manifest.webmanifest` | Lets the app be installed to the home screen |
-| `sw.js` | Service worker for offline use |
-| `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | App icons (the maskable one has extra margin so launchers can crop it round) |
+| `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | App icons (the maskable one keeps its artwork inside the safe area so launchers can crop it round) |
+| `README.md` | This file |
+
+Upload all of these files together; if one is missing, the app may not load.
 
 ## Updating the app
 
-Replace `index.html` (and `sw.js` when it changes) through **Add file, Upload files**, then commit. Open the app twice, or hard refresh (Ctrl+Shift+R), to see the new version.
+Upload every changed file in a single commit (**Add file, Upload files**). `sw.js` and `index.html` change on every release, so when in doubt upload all of them. Then open the app twice, or hard refresh (Ctrl+Shift+R), to see the new version. The top of the **Data** tab shows the version and build date; if it says an old cache is still active, close and reopen the app.
 
 ## About the adhkar content
 
@@ -115,7 +122,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-The prayer time calculation uses [Adhan](https://github.com/batoulapps/adhan-js) (adhan-js), bundled in `index.html` and used under the MIT License:
+The prayer time calculation uses [Adhan](https://github.com/batoulapps/adhan-js) (adhan-js), bundled as `adhan.js` and used under the MIT License:
 
 ```
 The MIT License (MIT)
@@ -140,9 +147,3 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
-
-## Files and releasing
-
-- `index.html` (markup), `style.css`, `app.js` (all logic), `data-dzikir.js` (adhkar text), `adhan.js` (prayer-time library), `sw.js` (offline cache), `manifest.webmanifest` and three icons. Upload **all of them** when releasing; `tools/` and `tests/` are for development only.
-- The current version is shown in the Data tab. If it says the cache is still an older version, close and reopen the app.
-- Release: `node tools/rilis.js <number> --tes` (syncs the version everywhere, checks files, runs all tests).
