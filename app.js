@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var APP_VERSION='1.2',APP_BUILD='20261227-0244';
+var APP_VERSION='1.2',APP_BUILD='20261228-0602';
 var KEY='todo-harian-v1';
 var state={tasks:[],sort:'priority',tpls:[]};
 var memOnly=false;
@@ -1022,7 +1022,7 @@ var DICT={
 'Kegiatan saat ini akan diganti oleh isi versi ini. Anda masih bisa menekan Urungkan.':'Current tasks will be replaced by this version. You can still tap Undo.',
 'Versi dipulihkan':'Version restored','Memuat riwayat...':'Loading history...','Memuat versi...':'Loading version...','Hubungkan sinkron dulu':'Connect sync first','Versi ini kosong':'This version is empty',
 'Dzikir':'Adhkar','Dzikir pagi dan petang':'Morning and evening adhkar','Pagi':'Morning','Petang':'Evening','Waktu dzikir':'Adhkar time',
-'Teks Arab dan Inggris dari dataset Hisnul Muslim (lisensi MIT), bab Dzikir Pagi dan Petang. Terjemah Indonesia adalah terjemah makna yang disusun asisten AI. Mohon diperiksa dengan rujukan terpercaya atau ustadz sebelum diandalkan. Waktu otomatis mengikuti jam (sebelum pukul 12 pagi, setelah itu petang) dan bisa diubah manual.':'Arabic and English text from the Hisnul Muslim dataset (MIT license), chapter on morning and evening adhkar. The Indonesian translation is a meaning translation prepared by an AI assistant. Please verify with a trusted reference or a teacher before relying on it. The time of day follows the clock automatically (before 12 noon it is morning, after that evening) and can be changed manually.',
+'Teks Arab dan Inggris dari dataset Hisnul Muslim (lisensi MIT), bab Dzikir Pagi dan Petang. Waktu otomatis mengikuti jam (sebelum pukul 12 pagi, setelah itu petang) dan bisa diubah manual.':'Arabic and English text from the Hisnul Muslim dataset (MIT license), chapter on morning and evening adhkar. The time of day follows the clock automatically (before 12 noon it is morning, after that evening) and can be changed manually.',
 'Opsi tampilan':'View options','Urutan terkunci':'Order locked','Urutan terbuka':'Order unlocked',
 'Kategori (pisahkan dengan koma)':'Category (separate with commas)',
 'Penyimpanan browser tidak tersedia, jadi data hilang saat halaman ditutup. Buka file ini dengan Chrome atau Safari, dan gunakan menu Data untuk membuat cadangan.':'Browser storage is unavailable, so data is lost when the page closes. Open this file in Chrome or Safari, and use the Data tab to make a backup.',

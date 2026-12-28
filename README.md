@@ -87,8 +87,7 @@ The app updates itself. Open it twice, or hard refresh (Ctrl+Shift+R), to see a 
 ## About the adhkar content
 
 - The Arabic and English text comes from the open dataset listed under Third-party notices, which follows *Hisnul Muslim* by Sa'id bin Ali bin Wahf al-Qahtani (chapter: morning and evening adhkar).
-- The Indonesian text is a **meaning translation prepared by an AI assistant**, not an official translation.
-- Hadith references per dhikr are not included. The grading of narrations, repetition counts, and time windows are matters of scholarship and may differ between scholars. **Please verify the content with a trusted reference or teacher before relying on it.**
+- Hadith references per dhikr are not included. The grading of narrations, repetition counts, and time windows are matters of scholarship and may differ between scholars.
 
 ## Third-party notices
 
