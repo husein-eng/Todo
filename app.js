@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var APP_VERSION='1.2',APP_BUILD='20261228-0602';
+var APP_VERSION='1.2',APP_BUILD='20261230-0817';
 var KEY='todo-harian-v1';
 var state={tasks:[],sort:'priority',tpls:[]};
 var memOnly=false;
@@ -228,10 +228,10 @@ function renderDay(){
     var ms=!!(t.ms&&t.ms[cur]),sb=t.sub||[],sdn=(t.sd&&t.sd[cur])||[],sopen=!!openSubs[t.id];
     var pzp=tpFor(t,cur);
     var tgtH=dn?'<button class="tag tgt'+(dn===2?' off':'')+'" data-act="tgt">'+(dn===2?'Tidak sesuai target':'Sesuai target')+'</button>':'';
-    var missH=(dn||pzp)?'':'<button class="tag miss'+(ms?' on':'')+'" data-act="miss">'+(ms?'Terlewat':'Tandai terlewat')+'</button>';
+    var missH=dn?'':'<button class="tag miss'+(ms?' on':'')+'" data-act="miss">'+(ms?'Terlewat':'Tandai terlewat')+'</button>';
     var subT=sb.length?'<button class="tag sub" data-act="sub" aria-expanded="'+sopen+'">Checklist '+sdn.length+'/'+sb.length+'</button>':'';
     var subH=(sb.length&&sopen)?'<div class="subs">'+sb.map(function(x,i){return '<label class="srow2"><input type="checkbox" data-si="'+i+'"'+(sdn.indexOf(i)>=0?' checked':'')+'><span>'+esc(x)+'</span></label>';}).join('')+'</div>':'';
-    return '<li class="item p'+t.pri+(dn?' done':'')+(dn===2?' off':'')+(ms&&!pzp?' missed':'')+(pzp?' paused':'')+(sel[t.id]?' picked':'')+'" data-id="'+t.id+'">'+
+    return '<li class="item p'+t.pri+(dn?' done':'')+(dn===2?' off':'')+(ms?' missed':'')+(pzp?' paused':'')+(sel[t.id]?' picked':'')+'" data-id="'+t.id+'">'+
       (selMode?'<button class="chk pk" data-act="pick" aria-label="Pilih" aria-pressed="'+(!!sel[t.id])+'">&#10003;</button>':'<button class="chk" data-act="toggle" aria-label="Tandai selesai" aria-pressed="'+(!!dn)+'">&#10003;</button>')+
       '<div class="body"><div class="txt">'+esc(t.text)+'</div><div class="meta">'+
         (pzp?pzTag(pzp,true):'')+
